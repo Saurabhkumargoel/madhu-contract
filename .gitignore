@@ -1,0 +1,12 @@
+.shared/
+.gradle/
+build/
+local.properties
+*.p12
+*.jks
+.idea/
+*.iml
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright 2026 Madhu Project Contributors
+  SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.madhuplugin">
+
+    <!-- Zero CAMERA, STORAGE, or INTERNET permissions required to call Madhu QR -->
+    <queries>
+        <intent>
+            <action android:name="dev.madhu.action.SCAN_SCREEN_QR" />
+        </intent>
+    </queries>
+
+    <application android:label="Example Madhu Plugin">
+        <activity
+            android:name=".ExamplePluginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="dev.madhu.action.DISCOVER_PLUGIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <meta-data
+                android:name="dev.madhu.contract.version"
+                android:value="1" />
+            <meta-data
+                android:name="dev.madhu.contract.capability"
+                android:value="screen_tool" />
+            <meta-data
+                android:name="dev.madhu.contract.display_name"
+                android:value="Example QR Tool" />
+            <meta-data
+                android:name="dev.madhu.contract.entrypoint_action"
+                android:value="com.example.madhuplugin.ACTION_RUN" />
+        </activity>
+    </application>
+</manifest>

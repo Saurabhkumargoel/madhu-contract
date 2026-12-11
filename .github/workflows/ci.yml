@@ -1,0 +1,46 @@
+# Copyright 2026 Madhu Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+name: madhu-contract CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run static gates
+        run: python tools/check_static_gates.py
+
+      - name: Run Python gate & schema unit tests
+        run: python -m unittest discover -s tools -p test_*.py
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Compile and test contract-api (JVM/Kotlin)
+        run: gradle --no-daemon :contract-api:compileKotlin :contract-api:test
