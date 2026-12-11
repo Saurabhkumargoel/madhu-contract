@@ -9,7 +9,7 @@ package dev.madhu.contract
  * IPC contract (v1) for zero-permission screen & image QR scanning.
  *
  * Third-party apps integrate with zero CAMERA, STORAGE, or INTERNET permissions
- * by launching [ACTION_SCAN_SCREEN_QR] or sharing an `image/*` via [ACTION_SEND],
+ * by launching [ACTION_SCAN_SCREEN_QR] or sharing an image via [ACTION_SEND],
  * or by streaming an in-RAM PNG through a `ContentProvider.openPipeHelper` URI
  * to bypass the 1 MB Binder transaction cap.
  */
@@ -19,7 +19,7 @@ object ScreenQrContract {
     /** Primary Intent action to trigger Madhu QR screen/overlay scan. */
     const val ACTION_SCAN_SCREEN_QR = "dev.madhu.action.SCAN_SCREEN_QR"
 
-    /** Standard Android share action for direct image/* QR decoding. */
+    /** Standard Android share action for direct image QR decoding. */
     const val ACTION_SEND = "android.intent.action.SEND"
 
     const val MIME_TYPE_IMAGE_ANY = "image/*"
@@ -82,7 +82,7 @@ object ScreenQrContract {
         return QrIntentSpec(action = ACTION_SCAN_SCREEN_QR, extras = extras)
     }
 
-    /** Builds an ACTION_SEND image/* or openPipeHelper PNG URI request spec. */
+    /** Builds an ACTION_SEND image or openPipeHelper PNG URI request spec. */
     fun buildSendImageSpec(
         contentUri: String,
         mimeType: String = MIME_TYPE_PNG,
