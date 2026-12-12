@@ -6,7 +6,7 @@
 import java.util.Properties
 
 plugins {
-    kotlin("jvm") version "2.0.21" apply false
+    kotlin("jvm") version "2.2.10" apply false
 }
 
 val versionProps = Properties().apply {
