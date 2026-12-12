@@ -94,6 +94,25 @@ class ContractGatesTest(unittest.TestCase):
         for cap in ("screen_tool", "text_action", "voice_engine", "db_inspector"):
             self.assertIn(cap, plugin_meta)
 
+        ecosystem = (contracts_dir / "EcosystemPackages.kt").read_text(encoding="utf-8")
+        for expected in (
+            'MADHUMANGAL = "io.github.fossrevive.madhumangal"',
+            'MADHUMANGAL_BETA = "io.github.fossrevive.madhumangal.beta"',
+            'MADHU_QR = "io.github.fossrevive.qr"',
+            'MADHU_STT = "io.github.fossrevive.stt"',
+            'MADHU_ASSISTANT = "io.github.fossrevive.assistant"',
+            'MADHU_DB_VIEWER = "io.github.fossrevive.dbviewer"',
+            'MADHU_TOGGLES = "io.github.fossrevive.toggles"',
+            'LEGACY_MADHUMANGAL = "com.madhumangal"',
+            'LEGACY_MADHUMANGAL_BETA = "com.madhumangal.beta"',
+            'LEGACY_MADHU_QR = "com.madhumangal.qr"',
+            'LEGACY_MADHU_STT = "com.madhumangal.stt"',
+            'LEGACY_MADHU_ASSISTANT = "com.madhumangal.assistant"',
+            'LEGACY_MADHU_DB_VIEWER = "com.madhumangal.dbviewer"',
+            'LEGACY_MADHU_TOGGLES = "com.madhumangal.toggles"',
+        ):
+            self.assertIn(expected, ecosystem)
+
 
 if __name__ == "__main__":
     unittest.main()

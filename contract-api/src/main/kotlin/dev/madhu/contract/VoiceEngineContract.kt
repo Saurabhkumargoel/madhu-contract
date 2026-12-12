@@ -40,8 +40,8 @@ object VoiceEngineContract {
 
     /** Deterministic voice engine lookup priority. */
     enum class VoiceEngineTier(val priority: Int, val packagePrefix: String) {
-        EXTERNAL_MADHU_STT(priority = 1, packagePrefix = "dev.madhu.stt"),
-        MADHUMANGAL_FALLBACK(priority = 2, packagePrefix = "dev.madhu.mangal"),
+        EXTERNAL_MADHU_STT(priority = 1, packagePrefix = EcosystemPackages.MADHU_STT),
+        MADHUMANGAL_FALLBACK(priority = 2, packagePrefix = EcosystemPackages.MADHUMANGAL),
         SYSTEM_SPEECH_RECOGNIZER(priority = 3, packagePrefix = "android.speech.SpeechRecognizer"),
     }
 
@@ -51,16 +51,28 @@ object VoiceEngineContract {
         VoiceEngineTier.SYSTEM_SPEECH_RECOGNIZER,
     )
 
+    private val sttPrefixes = listOf(
+        EcosystemPackages.MADHU_STT,
+        EcosystemPackages.LEGACY_MADHU_STT,
+        "dev.madhu.stt",
+    )
+
+    private val madhumangalPrefixes = listOf(
+        EcosystemPackages.MADHUMANGAL,
+        EcosystemPackages.LEGACY_MADHUMANGAL,
+        "dev.madhu.mangal",
+    )
+
     /**
      * Resolves available voice engine tiers in deterministic priority order:
      * external madhu-stt -> madhumangal fallback -> system SpeechRecognizer.
      */
     fun resolveEngineOrder(installedPackages: Set<String>): List<VoiceEngineTier> {
         val available = mutableListOf<VoiceEngineTier>()
-        if (installedPackages.any { it.startsWith(VoiceEngineTier.EXTERNAL_MADHU_STT.packagePrefix) }) {
+        if (installedPackages.any { pkg -> sttPrefixes.any { pkg.startsWith(it) } }) {
             available.add(VoiceEngineTier.EXTERNAL_MADHU_STT)
         }
-        if (installedPackages.any { it.startsWith(VoiceEngineTier.MADHUMANGAL_FALLBACK.packagePrefix) }) {
+        if (installedPackages.any { pkg -> madhumangalPrefixes.any { pkg.startsWith(it) } }) {
             available.add(VoiceEngineTier.MADHUMANGAL_FALLBACK)
         }
         // System SpeechRecognizer is always the final fallback tier.

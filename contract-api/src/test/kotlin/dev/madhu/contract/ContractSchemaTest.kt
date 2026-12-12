@@ -59,9 +59,34 @@ class ContractSchemaTest {
             ),
             order,
         )
+        val canonicalOrder = VoiceEngineContract.resolveEngineOrder(
+            setOf(EcosystemPackages.MADHU_STT, EcosystemPackages.MADHUMANGAL),
+        )
+        assertEquals(VoiceEngineContract.DEFAULT_LOOKUP_PRIORITY, canonicalOrder)
         assertTrue(VoiceEngineContract.shouldReconnectOnError(VoiceEngineContract.ERROR_EPIPE))
         assertTrue(VoiceEngineContract.shouldReconnectOnError(VoiceEngineContract.ERROR_DEAD_OBJECT))
         assertFalse(VoiceEngineContract.shouldReconnectOnError(VoiceEngineContract.ERROR_SESSION_PREEMPTED))
+    }
+
+    @Test
+    fun `ecosystem packages expose canonical reverse dns ids and legacy aliases`() {
+        assertEquals("io.github.fossrevive.madhumangal", EcosystemPackages.MADHUMANGAL)
+        assertEquals("io.github.fossrevive.madhumangal.beta", EcosystemPackages.MADHUMANGAL_BETA)
+        assertEquals("io.github.fossrevive.qr", EcosystemPackages.MADHU_QR)
+        assertEquals("io.github.fossrevive.stt", EcosystemPackages.MADHU_STT)
+        assertEquals("io.github.fossrevive.assistant", EcosystemPackages.MADHU_ASSISTANT)
+        assertEquals("io.github.fossrevive.dbviewer", EcosystemPackages.MADHU_DB_VIEWER)
+        assertEquals("io.github.fossrevive.toggles", EcosystemPackages.MADHU_TOGGLES)
+
+        assertEquals(
+            EcosystemPackages.MADHUMANGAL,
+            EcosystemPackages.canonicalize(EcosystemPackages.LEGACY_MADHUMANGAL),
+        )
+        assertEquals(
+            EcosystemPackages.MADHU_STT,
+            EcosystemPackages.canonicalize(EcosystemPackages.LEGACY_MADHU_STT),
+        )
+        assertEquals(7, EcosystemPackages.ALL_CANONICAL.size)
     }
 
     @Test

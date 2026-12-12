@@ -28,6 +28,7 @@ REQUIRED_FILES = [
     "contract-api/src/main/kotlin/dev/madhu/contract/VoiceEngineContract.kt",
     "contract-api/src/main/kotlin/dev/madhu/contract/CallerAuthSpec.kt",
     "contract-api/src/main/kotlin/dev/madhu/contract/DbInspectorContract.kt",
+    "contract-api/src/main/kotlin/dev/madhu/contract/EcosystemPackages.kt",
     "contract-api/src/main/kotlin/dev/madhu/contract/PluginMetadataContract.kt",
     "examples/third-party-plugin-template/AndroidManifest.xml",
     "examples/third-party-plugin-template/MadhuIntegrationExample.kt",

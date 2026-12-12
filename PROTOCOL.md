@@ -74,8 +74,8 @@ fun launchMadhuQrScan() {
 - `oneway void onError(in String sessionId, int errorCode, in String message)`
 
 ### Deterministic Lookup Priority
-1. `EXTERNAL_MADHU_STT` (`dev.madhu.stt*`)
-2. `MADHUMANGAL_FALLBACK` (`dev.madhu.mangal*`)
+1. `EXTERNAL_MADHU_STT` (`io.github.fossrevive.stt*`, legacy `com.madhumangal.stt*` / `dev.madhu.stt*`)
+2. `MADHUMANGAL_FALLBACK` (`io.github.fossrevive.madhumangal*`, legacy `com.madhumangal*` / `dev.madhu.mangal*`)
 3. `SYSTEM_SPEECH_RECOGNIZER` (`android.speech.SpeechRecognizer`)
 
 ---
@@ -105,3 +105,19 @@ Plugins declare `<intent-filter>` with action `dev.madhu.action.DISCOVER_PLUGIN`
 - `dev.madhu.contract.capability` = `screen_tool` | `text_action` | `voice_engine` | `db_inspector`
 - `dev.madhu.contract.display_name` = Human-readable plugin title
 - `dev.madhu.contract.entrypoint_action` = Intent action to launch the plugin
+
+---
+
+## 7. Canonical Ecosystem Package IDs (`EcosystemPackages.kt`)
+
+All official Madhu ecosystem apps use reverse-DNS `io.github.fossrevive.*` `applicationId`s. Legacy `com.madhumangal.*` constants are retained as `LEGACY_*` fallback aliases for transition-period discovery:
+
+| Constant | Canonical `applicationId` | Legacy Alias (`LEGACY_*`) |
+| --- | --- | --- |
+| `MADHUMANGAL` | `io.github.fossrevive.madhumangal` | `com.madhumangal` |
+| `MADHUMANGAL_BETA` | `io.github.fossrevive.madhumangal.beta` | `com.madhumangal.beta` |
+| `MADHU_QR` | `io.github.fossrevive.qr` | `com.madhumangal.qr` |
+| `MADHU_STT` | `io.github.fossrevive.stt` | `com.madhumangal.stt` |
+| `MADHU_ASSISTANT` | `io.github.fossrevive.assistant` | `com.madhumangal.assistant` |
+| `MADHU_DB_VIEWER` | `io.github.fossrevive.dbviewer` | `com.madhumangal.dbviewer` |
+| `MADHU_TOGGLES` | `io.github.fossrevive.toggles` | `com.madhumangal.toggles` |
